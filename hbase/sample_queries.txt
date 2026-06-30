@@ -1,0 +1,16 @@
+# Retrieve all sessions for a specific user (most recent first,
+# thanks to the reverse-timestamp row key suffix):
+scan 'user_sessions', {ROWPREFIXFILTER => 'user_000000_'}
+
+# Retrieve a single session row directly if you know the full row key:
+# get 'user_sessions', '<row_key>'
+
+# Retrieve all daily metrics for a specific product (time-range scan):
+scan 'product_metrics', {ROWPREFIXFILTER => 'prod_00027_'}
+
+# Retrieve metrics for a product within a specific date range:
+scan 'product_metrics', {STARTROW => 'prod_00027_2026-01-01', STOPROW => 'prod_00027_2026-02-01'}
+
+# Count total rows loaded:
+count 'user_sessions'
+count 'product_metrics'

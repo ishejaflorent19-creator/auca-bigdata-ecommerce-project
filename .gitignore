@@ -1,0 +1,19 @@
+# Generated dataset files (regenerate using dataset/dataset_generator.py)
+*.json
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables
+.env
+spark/output/ 
